@@ -1,273 +1,56 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f3ed">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f1e8">
 <title>Jaloliddin & Yasimina — Wedding Invitation</title>
 <style>
-:root{--paper:#f7f3ed;--ink:#40382f;--gold:#b69a67;--muted:#82796d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
-button,a{font:inherit}
-.page{position:relative;isolation:isolate;min-height:100svh;display:grid;place-items:center;padding:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#fffefa 0,#f7f3ed 58%,#eee7dc 100%)}
-.page:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.28;background-image:radial-gradient(circle at 12% 18%,#d8c7a7 0 1px,transparent 2px),radial-gradient(circle at 82% 74%,#d8c7a7 0 1px,transparent 2px);background-size:38px 42px,53px 61px}
-.bird-sky{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-.bird{position:absolute;width:54px;height:30px;opacity:0;fill:none;stroke:#9b927f;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;animation:birdFlight 19s linear infinite}
-.bird.b2{width:38px;animation-duration:23s;animation-delay:5s;top:23%}
-.bird.b3{width:46px;animation-duration:21s;animation-delay:10s;top:68%}
-.bird path{transform-origin:center;animation:wing 1.1s ease-in-out infinite alternate}
-.bird.b2 path{animation-delay:.2s}.bird.b3 path{animation-delay:.45s}
-@keyframes birdFlight{0%{transform:translate(-12vw,0) scale(.72);opacity:0}8%{opacity:.42}50%{transform:translate(48vw,-22px) scale(1)}92%{opacity:.35}100%{transform:translate(112vw,18px) scale(.78);opacity:0}}
-@keyframes wing{from{transform:scaleY(.72)}to{transform:scaleY(1.12)}}
-.card{position:relative;z-index:2;width:min(100%,520px);min-height:720px;padding:22px;border:1px solid #c9b58d;outline:1px solid #dfd2b8;outline-offset:-8px;text-align:center;box-shadow:0 20px 65px #5c493019;background:linear-gradient(160deg,#fffdf9ed,#fbf8f0f2);backdrop-filter:blur(2px);overflow:hidden}
-.ornament{color:var(--gold);font-size:25px;letter-spacing:12px;margin:22px 0}
-.eyebrow{font:10px/1.6 Arial,sans-serif;letter-spacing:4px;color:var(--muted);text-transform:uppercase}
-.names{font-size:clamp(38px,9vw,58px);font-weight:normal;font-style:italic;line-height:1.12;margin:26px 0 10px}
-.amp{font-size:30px;color:var(--gold);font-style:normal}
-.intro{font-size:16px;line-height:1.8;max-width:330px;margin:22px auto;color:#6d6256}
-.rule{width:72px;height:1px;background:var(--gold);margin:24px auto}
-.date{font-size:25px;letter-spacing:3px;margin:8px 0}
-.time{font-size:15px;letter-spacing:3px;color:var(--muted)}
-.venue{font-size:22px;font-style:italic;margin-top:15px}
-.address{font:12px/1.7 Arial,sans-serif;color:var(--muted);margin:5px 0 18px}
-.map{display:inline-block;border:1px solid var(--gold);color:var(--ink);text-decoration:none;padding:11px 20px;font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
-.countdown{display:flex;justify-content:center;gap:14px;margin:24px auto 8px}
-.unit{min-width:55px}.num{font-size:24px}
-.unit small{display:block;font:9px Arial,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
-.lang{position:absolute;top:18px;right:18px;display:flex;gap:5px;z-index:2}
-.lang button{border:0;background:transparent;color:var(--muted);font:10px Arial,sans-serif;padding:5px;cursor:pointer}
-.lang button.active{color:var(--gold);text-decoration:underline}
-.guest{font-size:14px;font-style:italic;color:var(--gold);margin-top:12px}
-.footer{font:9px Arial,sans-serif;letter-spacing:3px;color:#998b76;margin:30px 0 16px}
-.floral{position:absolute;z-index:1;width:150px;height:190px;opacity:.55;pointer-events:none;filter:drop-shadow(0 3px 5px #927b5620)}
-.floral.tl{top:-8px;left:-8px}.floral.br{bottom:-8px;right:-8px;transform:rotate(180deg)}
-.card>*:not(.floral):not(.cover){position:relative;z-index:2}
-.cover{position:absolute;inset:0;z-index:5;background:radial-gradient(ellipse at 50% 30%,#fffefa,#f3ecdf 78%,#e9dfcf);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .9s,transform .9s}
-.cover:before,.cover:after{content:'';position:absolute;inset:18px;border:1px solid #c6ae7b;pointer-events:none}
-.cover:after{inset:25px;border-color:#dfd2b8}
-.cover>*{position:relative;z-index:2}
-.envelope-back{position:absolute;z-index:0;left:0;right:0;bottom:0;height:56%;background:linear-gradient(145deg,#e8dcc8,#f9f5ed 55%,#dfcfb4);clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%)}
- .letter-slip{position:absolute;z-index:2;left:10%;width:80%;height:58%;bottom:4%;padding:34px 12px 20px;background:linear-gradient(160deg,#fffefa,#f5efe4);border:1px solid #d7c49e;box-shadow:0 8px 25px #6b57301c;text-align:center;transform:translateY(76%);transition:transform 1.35s cubic-bezier(.18,.78,.25,1),opacity .7s;opacity:0}
-.slip-kicker{font:9px Arial,sans-serif;letter-spacing:3px;color:#9a896b;margin:10px 0 24px}
-.slip-names{font-size:clamp(27px,6vw,37px);font-style:italic;line-height:1.12;color:var(--ink)}
-.slip-names span{font-size:.72em;color:var(--gold);font-style:normal}
-.slip-date{font:10px Arial,sans-serif;letter-spacing:2px;color:#8b806f;margin-top:22px}
-.envelope-art{position:absolute!important;z-index:3!important;left:0;right:0;bottom:0;height:48%;background:linear-gradient(145deg,#e9ddc8,#f8f3e9 55%,#dfcfb4);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);filter:drop-shadow(0 -5px 8px #7a624322);transition:transform 1.1s cubic-bezier(.2,.75,.25,1)}
-.envelope-flap{position:absolute!important;z-index:4!important;left:0;right:0;top:0;height:55%;background:linear-gradient(160deg,#fffdf7,#e4d6bf);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;backface-visibility:hidden;transition:transform 1.15s cubic-bezier(.2,.75,.25,1);filter:drop-shadow(0 5px 5px #806b4820)}
-.cover.opening{perspective:1200px}
-.cover.opening .envelope-flap{transform:rotateX(180deg);z-index:1!important}
-.cover.opening .letter-slip{transform:translateY(-12%);opacity:1;transition-delay:.18s;z-index:2}
-.cover.opening .envelope-art{transform:translateY(8%)}
-.cover.opening .seal{animation:sealLift .55s ease forwards}
-.cover.opening .eyebrow,.cover.opening .open{animation:coverCopyOut .45s ease forwards}
-.cover.hide{opacity:0;transform:translateY(-3%) scale(.94);pointer-events:none;transition:opacity .9s ease,transform 1.15s cubic-bezier(.2,.7,.2,1)}
-.seal{width:78px;height:78px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:30px;margin:25px;animation:sealPulse 2.8s ease-in-out infinite;box-shadow:0 0 0 7px #b69a6710,0 5px 22px #8b714329}
-.cover .eyebrow{position:absolute;top:17%;animation:riseIn .9s .12s both}
-.cover .seal{position:absolute;top:31%;margin:0}
-.cover .open{position:absolute;top:69%;animation:riseIn 1s .48s both}
-.open{border:1px solid var(--gold);background:#fbf8f0a8;padding:14px 27px;color:var(--ink);font:10px Arial,sans-serif;letter-spacing:3px;cursor:pointer;box-shadow:0 5px 18px #8b714315;transition:background .25s,letter-spacing .25s}
-.open:active{background:#fff;letter-spacing:3.5px}
-.card.revealed>.ornament,.card.revealed>.eyebrow,.card.revealed>.names,.card.revealed>.guest,.card.revealed>.intro,.card.revealed>.rule,.card.revealed>.date,.card.revealed>.time,.card.revealed>.venue,.card.revealed>.address,.card.revealed>.map,.card.revealed>.countdown,.card.revealed>.footer{animation:contentReveal .85s both}
-@keyframes contentReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes coverCopyOut{to{opacity:0;transform:translateY(-12px) scale(.96)}}
-.music-toggle{position:fixed;z-index:10;right:16px;bottom:16px;border:1px solid #c8b486;background:#fbf8f0ef;color:#756344;border-radius:30px;padding:10px 14px;font:10px Arial,sans-serif;letter-spacing:1px;box-shadow:0 5px 18px #57452a18;cursor:pointer;backdrop-filter:blur(8px)}
-.music-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b69a67;margin-right:7px;vertical-align:middle}
-@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes sealPulse{0%,100%{transform:scale(1)}50%{box-shadow:0 0 0 9px #b69a6718;transform:scale(1.045)}}
-@keyframes sealLift{to{transform:translateY(-12px) scale(.92);opacity:.35}}
-@keyframes buttonFade{to{opacity:0;transform:translateY(8px)}}
-@media(max-width:600px){.card{padding:22px 16px;min-height:700px}.floral{width:112px;height:145px}.music-toggle{right:10px;bottom:10px}}
-@media(max-height:760px){.card{min-height:650px}.ornament{margin:12px}.names{margin:18px 0}.intro{margin:15px auto}}
-@media(prefers-reduced-motion:reduce){.bird{display:none}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-/* FINAL ENVELOPE FIX: clear layers and a readable emerging invitation */
-.cover{
-  isolation:isolate;
-  overflow:hidden;
-  perspective:1400px;
-  background:radial-gradient(ellipse at 50% 24%,#fffefa 0,#f7f1e6 72%,#e8ddca 100%);
-}
-.cover:before,.cover:after{z-index:0}
-.envelope-back{
-  z-index:1;
-  height:58%;
-  bottom:0;
-  background:linear-gradient(145deg,#e9ddc8,#fbf7ef 55%,#dfcfb4);
-}
-.letter-slip{
-  position:absolute;
-  z-index:2;
-  left:9%;
-  width:82%;
-  height:62%;
-  bottom:5%;
-  padding:34px 12px 22px;
-  background:linear-gradient(160deg,#fffefa,#f5efe4);
-  border:1px solid #d7c49e;
-  box-shadow:0 8px 25px #6b57301c;
-  text-align:center;
-  opacity:0;
-  transform:translateY(86%);
-  transition:transform 1.35s cubic-bezier(.18,.78,.25,1),opacity .55s ease;
-}
-.slip-kicker{font:9px Arial,sans-serif;letter-spacing:3px;color:#9a896b;margin:12px 0 28px}
-.slip-names{font-size:clamp(29px,6.5vw,39px);font-style:italic;line-height:1.15;color:var(--ink)}
-.slip-names span{font-size:.72em;color:var(--gold);font-style:normal}
-.slip-date{font:10px Arial,sans-serif;letter-spacing:2px;color:#8b806f;margin-top:24px}
-.envelope-art{
-  z-index:3!important;
-  height:47%;
-  bottom:0;
-  background:linear-gradient(145deg,#e8dac2,#f8f3e9 55%,#ddcdb2);
-  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
-  transition:transform 1.1s cubic-bezier(.2,.75,.25,1);
-}
-.envelope-flap{
-  z-index:4!important;
-  height:53%;
-  transform-origin:50% 0;
-  transition:transform 1.1s cubic-bezier(.2,.75,.25,1);
-}
-.cover .eyebrow{position:absolute;top:13%;z-index:6;animation:riseIn .9s .12s both}
-.cover .seal{position:absolute;top:27%;z-index:6;margin:0}
-.cover .open{position:absolute;top:70%;z-index:7;animation:riseIn 1s .48s both}
-.cover.opening .envelope-flap{transform:rotateX(180deg)}
-.cover.opening .letter-slip{
-  opacity:1;
-  transform:translateY(-40%);
-  transition-delay:.12s;
-}
-.cover.opening .envelope-art{transform:translateY(10%)}
-.cover.opening .seal{animation:sealLift .45s ease forwards}
-.cover.opening .eyebrow,.cover.opening .open{animation:coverCopyOut .35s ease forwards}
-.cover.hide{
-  opacity:0;
-  transform:scale(1.025);
-  pointer-events:none;
-  transition:opacity .8s ease .1s,transform 1s ease;
-}
-.card.revealed>.ornament,.card.revealed>.eyebrow,.card.revealed>.names,
-.card.revealed>.guest,.card.revealed>.intro,.card.revealed>.rule,
-.card.revealed>.date,.card.revealed>.time,.card.revealed>.venue,
-.card.revealed>.address,.card.revealed>.map,.card.revealed>.countdown,
-.card.revealed>.footer{animation:contentReveal .85s both}
-@media(max-width:600px){
-  .letter-slip{left:8%;width:84%;height:60%;padding-top:26px}
-  .slip-kicker{margin-bottom:20px}
-  .slip-names{font-size:clamp(27px,7vw,35px)}
-  .cover .open{top:72%}
-}
-@media(prefers-reduced-motion:reduce){
-  .letter-slip,.envelope-art,.envelope-flap,.cover{transition-duration:.01ms!important}
-}
-
-
-/* Visibility correction: the invitation card must sit above the envelope front. */
-.cover .letter-slip{
-  z-index:6 !important;
-  color:var(--ink);
-  display:block;
-  visibility:visible;
-}
-.cover .envelope-art{z-index:3 !important}
-.cover .envelope-flap{z-index:5 !important}
-.cover.opening .envelope-flap{z-index:1 !important}
-.cover.opening .letter-slip{
-  z-index:6 !important;
-  opacity:1 !important;
-  transform:translateY(-40%);
-}
-.cover.opening .envelope-art{z-index:3 !important}
-.cover.opening .slip-names{
-  opacity:1 !important;
-  visibility:visible !important;
-  color:#40382f !important;
-  text-shadow:0 1px 0 #fff9;
-}
-
-</style>
-</head>
+:root{--paper:#f6f1e8;--cream:#fffdf8;--ink:#39352f;--gold:#b99b68;--sage:#8e9881;--muted:#82796e;--line:#d8c8a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}button,a{font:inherit}a{color:inherit}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;background-image:radial-gradient(#bba77d .7px,transparent .8px);background-size:19px 19px}
+.lang{position:fixed;z-index:30;top:15px;right:14px;display:flex;gap:3px;padding:5px 7px;border:1px solid #d7c8ac;border-radius:30px;background:#fffdf0d9;backdrop-filter:blur(10px)}.lang button{border:0;background:transparent;padding:5px 7px;font:10px Arial;letter-spacing:1px;color:#766b5c;cursor:pointer}.lang button.active{color:#a1814b;text-decoration:underline;text-underline-offset:4px}
+.music{position:fixed;z-index:30;left:14px;bottom:14px;border:1px solid #cbb88f;border-radius:40px;background:#fffdf0e8;padding:11px 15px;color:#796746;font:10px Arial;letter-spacing:1.2px;box-shadow:0 5px 20px #55432617;backdrop-filter:blur(10px);cursor:pointer}.music i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b99b68;margin-right:7px}.music.playing i{animation:pulse 1.3s infinite}
+main{position:relative;z-index:1;overflow:hidden}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;padding:90px 22px 70px;background:radial-gradient(ellipse at 50% 38%,#fffefa 0,#f6f1e8 58%,#e9dfce 100%)}.hero:before,.hero:after{content:"✧";position:absolute;color:#c6ad7d;font-size:28px;opacity:.65}.hero:before{top:13%;left:12%}.hero:after{bottom:15%;right:12%}.hero-inner{width:min(100%,650px);position:relative}.hero-kicker,.eyebrow{font:10px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#887b68}.hero-kicker{margin-bottom:28px}.hero h1{font-weight:normal;font-style:italic;font-size:clamp(49px,11vw,88px);line-height:1.02;margin:0;color:#494137}.hero h1 span{display:block;color:var(--gold);font-size:.58em;margin:10px 0}.hero-sub{font:11px Arial;letter-spacing:4px;color:#8b806f;margin:30px 0 24px}.guest{font-style:italic;color:#a58a5e;font-size:17px;min-height:23px;margin:12px 0 28px}.scroll-cue{display:inline-flex;flex-direction:column;gap:10px;align-items:center;text-decoration:none;font:9px Arial;letter-spacing:2px;color:#8d806d;margin-top:32px}.scroll-cue b{display:block;width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:down 1.8s infinite}
+.flower{position:absolute;width:170px;opacity:.58;pointer-events:none;filter:drop-shadow(0 4px 5px #88744a18)}.flower.left{left:-18px;top:5%}.flower.right{right:-18px;bottom:4%;transform:rotate(180deg)}
+.birds{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bird{position:absolute;width:52px;fill:none;stroke:#938a78;stroke-width:1.7;opacity:0;animation:fly 21s linear infinite}.bird:nth-child(2){top:27%;animation-delay:6s;animation-duration:25s;width:37px}.bird:nth-child(3){top:70%;animation-delay:12s;animation-duration:23s;width:44px}
+.section{position:relative;padding:95px 22px;text-align:center}.section-inner{width:min(100%,660px);margin:auto}.section-kicker{font:9px Arial;letter-spacing:4px;color:#9b896b;text-transform:uppercase}.section h2{font-size:clamp(32px,7vw,52px);font-weight:normal;font-style:italic;line-height:1.15;margin:18px 0;color:#494137}.copy{font-size:16px;line-height:1.9;color:#756b5e;max-width:490px;margin:18px auto}.divider{display:flex;align-items:center;justify-content:center;gap:13px;color:var(--gold);margin:28px auto}.divider:before,.divider:after{content:"";height:1px;width:58px;background:var(--line)}
+.story{background:#eee7da}.quote{font-size:clamp(20px,4.7vw,29px);font-style:italic;line-height:1.6;color:#615747;max-width:540px;margin:24px auto}.verse{font:9px Arial;letter-spacing:2px;color:#a18b64;margin-top:24px}
+.date-section{background:linear-gradient(160deg,#fbf8f1,#eee6d8)}.date-card{border:1px solid var(--line);outline:1px solid #e3d8c2;outline-offset:7px;padding:38px 20px 34px;margin:32px auto 0;max-width:520px;background:#fffdf8a8}.date-month{font:10px Arial;letter-spacing:4px;color:#8d806d;text-transform:uppercase}.date-big{font-size:clamp(58px,14vw,94px);line-height:1;margin:15px 0;color:#4b4439}.date-big span{font-size:.38em;color:var(--gold);vertical-align:middle}.date-year{font:11px Arial;letter-spacing:5px;color:#96866b}.time-pill{display:inline-block;margin-top:25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 28px;font-size:17px;letter-spacing:3px}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:30px auto 0;max-width:420px}.count-num{font-size:30px;color:#655943}.count-unit{font:9px Arial;letter-spacing:1px;color:#918573;text-transform:uppercase;margin-top:5px}
+.calendar{max-width:310px;margin:32px auto 0;padding:22px;background:#fffdf8b8;border:1px solid #e1d5bf}.cal-head{font:10px Arial;letter-spacing:3px;color:#8c7c61;margin-bottom:15px}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font:12px Arial;color:#776e61}.cal-grid span{padding:8px 0}.cal-grid .day{color:#b1a48f}.cal-grid .chosen{background:#b69a67;color:white;border-radius:50%}
+.venue-section{background:#f8f4ec}.venue-card{margin:30px auto 0;max-width:540px;padding:35px 22px;border:1px solid #d8c8a8;background:linear-gradient(145deg,#fffdf8,#f5eee1);box-shadow:0 16px 45px #5a49300d}.venue-icon{font-size:26px;color:var(--gold)}.venue-name{font-size:31px;font-style:italic;margin:15px 0 8px}.venue-address{font:12px/1.8 Arial;color:#82796d}.map-button{display:inline-block;margin-top:25px;padding:14px 24px;border:1px solid #b99b68;text-decoration:none;font:10px Arial;letter-spacing:2px;color:#6d5c3e;transition:.25s}.map-button:hover{background:#b99b68;color:white}
+.closing{min-height:72vh;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fffdf8,#eae0d0);padding:90px 22px}.closing h2{font-size:clamp(38px,9vw,64px);font-style:italic;font-weight:normal;margin:18px 0}.closing .copy{max-width:420px}.closing-names{font-size:23px;color:#9d8255;font-style:italic;margin-top:30px}.footnote{font:9px Arial;letter-spacing:3px;color:#9b8b72;margin-top:45px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+.cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#fffefa,#f1e8d9 78%,#e5d8c3);transition:opacity 1s ease,visibility 1s}.cover:before,.cover:after{content:"";position:absolute;inset:17px;border:1px solid #c6ae7b}.cover:after{inset:25px;border-color:#dfd2b8}.cover-inner{position:relative;z-index:2;text-align:center;padding:30px}.cover-label{font:10px Arial;letter-spacing:4px;color:#8c7d66}.wax{width:88px;height:88px;border:1px solid #b99b68;border-radius:50%;display:grid;place-items:center;margin:35px auto;color:#a88a57;font-size:30px;box-shadow:0 0 0 8px #b99b6812,0 8px 25px #76613a22;animation:pulse 2.5s infinite}.cover-title{font-size:clamp(34px,8vw,56px);font-style:italic;line-height:1.2}.cover-date{font:10px Arial;letter-spacing:4px;color:#8d806d;margin:22px 0 30px}.open-btn{border:1px solid #b99b68;background:#fffdf8a8;padding:15px 27px;color:#62543e;font:10px Arial;letter-spacing:2.5px;cursor:pointer}.cover.closed{opacity:0;visibility:hidden;pointer-events:none}.cover.opening .cover-inner{animation:liftAway .8s forwards}
+@keyframes fly{0%{transform:translate(-10vw,0) scale(.7);opacity:0}10%{opacity:.4}50%{transform:translate(48vw,-25px) scale(1)}90%{opacity:.35}100%{transform:translate(110vw,12px) scale(.8);opacity:0}}@keyframes down{0%,100%{transform:scaleY(.65);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 0 12px #b99b6818,0 8px 25px #76613a22}}@keyframes liftAway{to{opacity:0;transform:translateY(-22px) scale(1.04)}}
+@media(max-width:560px){.section{padding:76px 19px}.flower{width:120px}.date-card{padding:32px 12px}.count-num{font-size:25px}.calendar{padding:17px}.hero{padding-top:100px}.hero:before{left:7%}.hero:after{right:7%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style></head>
 <body>
-<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false"><span class="music-dot"></span><span id="musicLabel">ВКЛЮЧИТЬ МУЗЫКУ</span></button>
-<main class="page">
-  <div class="bird-sky" aria-hidden="true">
-    <svg class="bird" style="top:13%;left:0" viewBox="0 0 60 32"><path d="M3 19 Q14 5 29 18 Q43 3 57 15"/><path d="M15 20 Q23 13 30 19 Q38 12 46 17"/></svg>
-    <svg class="bird b2" style="left:0" viewBox="0 0 60 32"><path d="M3 19 Q14 5 29 18 Q43 3 57 15"/><path d="M15 20 Q23 13 30 19 Q38 12 46 17"/></svg>
-    <svg class="bird b3" style="left:0" viewBox="0 0 60 32"><path d="M3 19 Q14 5 29 18 Q43 3 57 15"/><path d="M15 20 Q23 13 30 19 Q38 12 46 17"/></svg>
-  </div>
-  <section class="card" aria-label="Wedding invitation">
-    <svg class="floral tl" viewBox="0 0 160 200" aria-hidden="true"><g fill="none" stroke="#c6ad82" stroke-width="1.25" stroke-linecap="round"><path d="M7 190 C38 145 20 92 78 20 M22 160 C60 145 79 125 91 88 M35 129 C15 112 15 93 28 78 M58 91 C86 90 103 74 108 51"/><path d="M28 78 C4 67 8 43 30 45 C43 25 63 39 54 58 C74 65 61 87 43 78 C34 96 15 91 28 78Z"/><path d="M91 88 C74 70 85 51 101 60 C117 43 132 60 119 75 C135 89 118 104 104 91 C92 107 77 101 91 88Z"/><path d="M78 20 C62 7 70 -4 82 7 C94 -7 105 6 94 18 C108 29 96 42 84 31 C73 42 62 32 78 20Z"/><path d="M22 160 Q5 145 13 132 Q30 136 22 160 M57 145 Q45 126 57 115 Q72 128 57 145"/></g><g fill="#dfcdb0" opacity=".7"><circle cx="42" cy="63" r="3"/><circle cx="104" cy="78" r="3"/><circle cx="85" cy="20" r="2.5"/></g></svg>
-    <svg class="floral br" viewBox="0 0 160 200" aria-hidden="true"><g fill="none" stroke="#c6ad82" stroke-width="1.25" stroke-linecap="round"><path d="M7 190 C38 145 20 92 78 20 M22 160 C60 145 79 125 91 88 M35 129 C15 112 15 93 28 78 M58 91 C86 90 103 74 108 51"/><path d="M28 78 C4 67 8 43 30 45 C43 25 63 39 54 58 C74 65 61 87 43 78 C34 96 15 91 28 78Z"/><path d="M91 88 C74 70 85 51 101 60 C117 43 132 60 119 75 C135 89 118 104 104 91 C92 107 77 101 91 88Z"/><path d="M78 20 C62 7 70 -4 82 7 C94 -7 105 6 94 18 C108 29 96 42 84 31 C73 42 62 32 78 20Z"/><path d="M22 160 Q5 145 13 132 Q30 136 22 160 M57 145 Q45 126 57 115 Q72 128 57 145"/></g><g fill="#dfcdb0" opacity=".7"><circle cx="42" cy="63" r="3"/><circle cx="104" cy="78" r="3"/><circle cx="85" cy="20" r="2.5"/></g></svg>
-    <div class="lang"><button data-lang="ru" class="active">RU</button><button data-lang="uz">UZ</button><button data-lang="en">EN</button></div>
-    <div class="cover" id="cover"><div class="envelope-back"></div><div class="letter-slip" aria-hidden="true"><div class="slip-kicker">WEDDING INVITATION</div><div class="slip-names">Jaloliddin <span>&</span><br>Yasimina</div><div class="slip-date">20 · 01 · 2027</div></div><div class="envelope-art"></div><div class="envelope-flap"></div><div class="eyebrow" data-i="coverline">С любовью приглашаем вас</div><div class="seal">J <span style="font-size:16px">&</span> Y</div><button class="open" id="open" data-i="open">ОТКРЫТЬ ПРИГЛАШЕНИЕ</button></div>
-    <div class="ornament">✧ ❧ ✧</div><div class="eyebrow" data-i="eyebrow">Свадебное приглашение</div>
-    <div class="names">Jaloliddin <span class="amp">&</span><br>Yasimina</div>
-    <div class="guest" id="guest"></div>
-    <p class="intro" data-i="intro">С радостью приглашаем вас разделить с нами один из самых важных и счастливых дней нашей жизни.</p>
-    <div class="rule"></div><div class="eyebrow" data-i="dateLabel">Дата торжества</div><div class="date">20 · 01 · 2027</div><div class="time">18:00</div>
-    <div class="rule"></div><div class="eyebrow" data-i="placeLabel">Место проведения</div><div class="venue">Restoran Charog‘on</div><div class="address">ул. Кукча Дарвоза, 489В</div><a class="map" href="https://yandex.ru/maps/org/charog_on/104130309416?si=8937e422x6j44xrrkfbcg7786c" target="_blank" rel="noopener" data-i="map">ОТКРЫТЬ КАРТУ</a>
-    <div class="rule"></div><div class="eyebrow" data-i="countLabel">До нашей встречи осталось</div>
-    <div class="countdown"><div class="unit"><span class="num" id="days">—</span><small data-i="days">дней</small></div><div class="unit"><span class="num" id="hours">—</span><small data-i="hours">часов</small></div><div class="unit"><span class="num" id="minutes">—</span><small data-i="minutes">минут</small></div><div class="unit"><span class="num" id="seconds">—</span><small data-i="seconds">секунд</small></div></div>
-    <div class="footer" data-i="footer">С НЕТЕРПЕНИЕМ ЖДЁМ ВАС</div>
-  </section>
+<audio id="weddingMusic" src="heavenly-harmony.m4a" preload="auto" loop></audio>
+<div class="lang"><button data-lang="ru" class="active">RU</button><button data-lang="uz">UZ</button><button data-lang="en">EN</button></div>
+<button class="music" id="musicToggle"><i></i><span id="musicLabel">ВКЛЮЧИТЬ МУЗЫКУ</span></button>
+<div class="cover" id="cover"><div class="cover-inner"><div class="cover-label" data-i="coverline">С любовью приглашаем вас</div><div class="wax">J <small style="font-size:15px">&</small> Y</div><div class="cover-title">Jaloliddin<br><span style="color:#b99b68">&</span><br>Yasimina</div><div class="cover-date">20 · 01 · 2027</div><button class="open-btn" id="open" data-i="open">ОТКРЫТЬ ПРИГЛАШЕНИЕ</button></div></div>
+<main>
+<section class="hero" id="top"><div class="birds" aria-hidden="true"><svg class="bird" style="top:17%;left:0" viewBox="0 0 60 32"><path d="M3 19 Q14 5 29 18 Q43 3 57 15"/></svg><svg class="bird" style="left:0" viewBox="0 0 60 32"><path d="M3 19 Q14 5 29 18 Q43 3 57 15"/></svg><svg class="bird" style="left:0" viewBox="0 0 60 32"><path d="M3 19 Q14 5 29 18 Q43 3 57 15"/></svg></div>
+<svg class="flower left" viewBox="0 0 160 200" aria-hidden="true"><g fill="none" stroke="#bba47a" stroke-width="1.2"><path d="M8 195C45 145 22 92 85 12M24 160C62 143 80 120 100 78M35 125C10 105 18 82 37 80M58 91C87 85 103 63 112 40"/><path d="M37 80C8 69 14 42 36 47C51 23 68 43 57 61C78 67 66 91 48 82C37 100 20 94 37 80Z"/><path d="M100 78C81 60 91 42 108 51C124 34 139 51 126 66C142 82 126 96 111 82C100 98 86 91 100 78Z"/></g></svg>
+<svg class="flower right" viewBox="0 0 160 200" aria-hidden="true"><g fill="none" stroke="#bba47a" stroke-width="1.2"><path d="M8 195C45 145 22 92 85 12M24 160C62 143 80 120 100 78M35 125C10 105 18 82 37 80M58 91C87 85 103 63 112 40"/><path d="M37 80C8 69 14 42 36 47C51 23 68 43 57 61C78 67 66 91 48 82C37 100 20 94 37 80Z"/><path d="M100 78C81 60 91 42 108 51C124 34 139 51 126 66C142 82 126 96 111 82C100 98 86 91 100 78Z"/></g></svg>
+<div class="hero-inner reveal"><div class="hero-kicker" data-i="eyebrow">Свадебное приглашение</div><h1>Jaloliddin<span>&</span>Yasimina</h1><div class="hero-sub" data-i="heroSub">20 ЯНВАРЯ 2027 · 18:00</div><div class="guest" id="guest"></div><p class="copy" data-i="intro">С радостью приглашаем вас разделить с нами один из самых важных и счастливых дней нашей жизни.</p><a class="scroll-cue" href="#story"><span data-i="scroll">ЛИСТАЙТЕ НИЖЕ</span><b></b></a></div></section>
+<section class="section story" id="story"><div class="section-inner reveal"><div class="section-kicker" data-i="storyKicker">НАША ИСТОРИЯ</div><h2 data-i="storyTitle">Два сердца — одна история</h2><div class="divider">✧</div><p class="quote" data-i="quote">«И среди Его знамений — то, что Он создал для вас супругов, чтобы вы находили в них покой, и установил между вами любовь и милосердие».</p><div class="verse" data-i="verse">СУРА «АР-РУМ», 21 АЯТ</div><p class="copy" data-i="storyCopy">Мы будем счастливы, если вы станете частью этого особенного дня и разделите с нами радость нашего союза.</p></div></section>
+<section class="section date-section"><div class="section-inner reveal"><div class="section-kicker" data-i="dateLabel">ДАТА ТОРЖЕСТВА</div><h2 data-i="dateTitle">Сохраните этот день</h2><div class="date-card"><div class="date-month" data-i="month">ЯНВАРЬ</div><div class="date-big">20 <span>✧</span> 01</div><div class="date-year">2027</div><div class="time-pill">18:00</div><div class="countdown"><div><div class="count-num" id="days">—</div><div class="count-unit" data-i="days">дней</div></div><div><div class="count-num" id="hours">—</div><div class="count-unit" data-i="hours">часов</div></div><div><div class="count-num" id="minutes">—</div><div class="count-unit" data-i="minutes">минут</div></div><div><div class="count-num" id="seconds">—</div><div class="count-unit" data-i="seconds">секунд</div></div></div></div><div class="calendar"><div class="cal-head" data-i="calendarTitle">ЯНВАРЬ 2027</div><div class="cal-grid" id="calendar"></div></div></div></section>
+<section class="section venue-section"><div class="section-inner reveal"><div class="section-kicker" data-i="placeLabel">МЕСТО ПРОВЕДЕНИЯ</div><h2 data-i="venueTitle">Будем ждать вас</h2><div class="venue-card"><div class="venue-icon">✧</div><div class="venue-name">Restoran Charog‘on</div><div class="venue-address" data-i="address">ул. Кукча Дарвоза, 489В<br>Ташкент, Узбекистан</div><a class="map-button" href="https://yandex.ru/maps/org/charog_on/104130309416?si=8937e422x6j44xrrkfbcg7786c" target="_blank" rel="noopener" data-i="map">ОТКРЫТЬ КАРТУ</a></div></div></section>
+<section class="closing"><div class="section-inner reveal"><div class="section-kicker" data-i="closingKicker">С ЛЮБОВЬЮ И БЛАГОДАРНОСТЬЮ</div><h2 data-i="closingTitle">До встречи на нашей свадьбе!</h2><p class="copy" data-i="closingCopy">Ваше присутствие сделает этот день ещё более особенным. Будем искренне рады видеть вас!</p><div class="divider">♡</div><div class="closing-names">Jaloliddin & Yasimina</div><div class="footnote">20 · 01 · 2027</div></div></section>
 </main>
 <script>
 const translations={
-ru:{coverline:'С любовью приглашаем вас',open:'ОТКРЫТЬ ПРИГЛАШЕНИЕ',eyebrow:'Свадебное приглашение',intro:'С радостью приглашаем вас разделить с нами один из самых важных и счастливых дней нашей жизни.',dateLabel:'Дата торжества',placeLabel:'Место проведения',map:'ОТКРЫТЬ КАРТУ',countLabel:'До нашей встречи осталось',days:'дней',hours:'часов',minutes:'минут',seconds:'секунд',footer:'С НЕТЕРПЕНИЕМ ЖДЁМ ВАС',guest:'Дорогой(ая), '},
-uz:{coverline:'Sizni mehr bilan taklif qilamiz',open:'TAKLIFNOMANI OCHISH',eyebrow:'To‘y taklifnomasi',intro:'Hayotimizdagi eng muhim va baxtli kunlardan birini biz bilan baham ko‘rishingizdan mamnun bo‘lamiz.',dateLabel:'To‘y sanasi',placeLabel:'Manzil',map:'XARITANI OCHISH',countLabel:'To‘yimizgacha qoldi',days:'kun',hours:'soat',minutes:'daqiqa',seconds:'soniya',footer:'SIZNI INTIZORLIK BILAN KUTAMIZ',guest:'Hurmatli '},
-en:{coverline:'You are warmly invited',open:'OPEN INVITATION',eyebrow:'Wedding invitation',intro:'We joyfully invite you to share one of the happiest and most meaningful days of our lives.',dateLabel:'Wedding date',placeLabel:'Venue',map:'OPEN MAP',countLabel:'Counting down to our day',days:'days',hours:'hours',minutes:'minutes',seconds:'seconds',footer:'WE LOOK FORWARD TO SEEING YOU',guest:'Dear '}
+ru:{coverline:'С любовью приглашаем вас',open:'ОТКРЫТЬ ПРИГЛАШЕНИЕ',eyebrow:'Свадебное приглашение',heroSub:'20 ЯНВАРЯ 2027 · 18:00',intro:'С радостью приглашаем вас разделить с нами один из самых важных и счастливых дней нашей жизни.',scroll:'ЛИСТАЙТЕ НИЖЕ',storyKicker:'НАША ИСТОРИЯ',storyTitle:'Два сердца — одна история',quote:'«И среди Его знамений — то, что Он создал для вас супругов, чтобы вы находили в них покой, и установил между вами любовь и милосердие».',verse:'СУРА «АР-РУМ», 21 АЯТ',storyCopy:'Мы будем счастливы, если вы станете частью этого особенного дня и разделите с нами радость нашего союза.',dateLabel:'ДАТА ТОРЖЕСТВА',dateTitle:'Сохраните этот день',month:'ЯНВАРЬ',calendarTitle:'ЯНВАРЬ 2027',days:'дней',hours:'часов',minutes:'минут',seconds:'секунд',placeLabel:'МЕСТО ПРОВЕДЕНИЯ',venueTitle:'Будем ждать вас',address:'ул. Кукча Дарвоза, 489В<br>Ташкент, Узбекистан',map:'ОТКРЫТЬ КАРТУ',closingKicker:'С ЛЮБОВЬЮ И БЛАГОДАРНОСТЬЮ',closingTitle:'До встречи на нашей свадьбе!',closingCopy:'Ваше присутствие сделает этот день ещё более особенным. Будем искренне рады видеть вас!',guest:'Дорогой(ая), ',musicOn:'ВЫКЛЮЧИТЬ МУЗЫКУ',musicOff:'ВКЛЮЧИТЬ МУЗЫКУ'},
+uz:{coverline:'Sizni mehr bilan taklif qilamiz',open:'TAKLIFNOMANI OCHISH',eyebrow:'Nikoh to‘yi taklifnomasi',heroSub:'2027-YIL 20-YANVAR · 18:00',intro:'Hayotimizdagi eng muhim va baxtli kunlardan birini biz bilan baham ko‘rishingizdan mamnun bo‘lamiz.',scroll:'PASTGA O‘TING',storyKicker:'BIZNING HIKOYAMIZ',storyTitle:'Ikki qalb — bir hikoya',quote:'«Uning alomatlaridan biri — sizlar taskin topishingiz uchun juftlar yaratgani va orangizda mehr-muhabbat hamda rahm-shafqat paydo qilganidir».',verse:'RUM SURASI, 21-OYAT',storyCopy:'Ushbu unutilmas kunimizda biz bilan birga bo‘lishingizdan behad xursand bo‘lamiz.',dateLabel:'TO‘Y SANASI',dateTitle:'Ushbu kunni belgilab qo‘ying',month:'YANVAR',calendarTitle:'YANVAR 2027',days:'kun',hours:'soat',minutes:'daqiqa',seconds:'soniya',placeLabel:'MAROSIM MANZILI',venueTitle:'Sizni kutib qolamiz',address:'Ko‘kcha Darvoza ko‘chasi, 489V<br>Toshkent, O‘zbekiston',map:'XARITANI OCHISH',closingKicker:'MEHR VA MINNATDORCHILIK BILAN',closingTitle:'To‘yimizda ko‘rishguncha!',closingCopy:'Tashrifingiz ushbu kunimizni yanada unutilmas qiladi. Sizni intiqlik bilan kutamiz!',guest:'Hurmatli ',musicOn:'MUSIQANI O‘CHIRISH',musicOff:'MUSIQANI YOQISH'},
+en:{coverline:'You are warmly invited',open:'OPEN INVITATION',eyebrow:'Wedding invitation',heroSub:'JANUARY 20, 2027 · 6:00 PM',intro:'We joyfully invite you to share one of the happiest and most meaningful days of our lives.',scroll:'SCROLL TO EXPLORE',storyKicker:'OUR STORY',storyTitle:'Two hearts — one story',quote:'“He created for you spouses from among yourselves so that you may find comfort in them, and He placed between you affection and mercy.”',verse:'SURAH AR-RUM, 30:21',storyCopy:'We would be delighted to have you with us and share the joy of this special day.',dateLabel:'THE WEDDING DAY',dateTitle:'Save the date',month:'JANUARY',calendarTitle:'JANUARY 2027',days:'days',hours:'hours',minutes:'minutes',seconds:'seconds',placeLabel:'THE VENUE',venueTitle:'We will be waiting for you',address:'489V Kukcha Darvoza Street<br>Tashkent, Uzbekistan',map:'OPEN MAP',closingKicker:'WITH LOVE AND GRATITUDE',closingTitle:'See you at our wedding!',closingCopy:'Your presence will make this day even more special. We cannot wait to celebrate with you!',guest:'Dear ',musicOn:'TURN MUSIC OFF',musicOff:'TURN MUSIC ON'}
 };
-let currentLang='ru';
-function setLang(lang){
- currentLang=lang;document.documentElement.lang=lang;
- document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(translations[lang][k])el.textContent=translations[lang][k]});
- document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
- updateGuest();
-}
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-const guestName=new URLSearchParams(location.search).get('name');
-function updateGuest(){const el=document.getElementById('guest');el.textContent=guestName?translations[currentLang].guest+guestName.trim():''}
-updateGuest();
-
-const cover=document.getElementById('cover');
-function openInvite(){if(cover.classList.contains('opening'))return;if(!musicOn)startMusic();cover.classList.add('opening');setTimeout(()=>{cover.classList.add('hide');document.querySelector('.card').classList.add('revealed')},1550)}
-document.getElementById('open').addEventListener('click',openInvite);
-cover.addEventListener('click',e=>{if(!e.target.closest('.lang'))openInvite()});
-
-function tick(){
- const diff=new Date('2027-01-20T18:00:00+05:00').getTime()-Date.now();
- const vals=diff<=0?[0,0,0,0]:[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
- ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
-}
-tick();setInterval(tick,1000);
-
-let audioCtx=null,musicTimer=null,musicOn=false,noteIndex=0;
-const melody=[392,523.25,659.25,523.25,440,587.33,698.46,587.33,349.23,523.25,659.25,523.25,392,493.88,587.33,493.88];
-function playNote(freq,when,duration){
- if(!audioCtx)return;
- const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),shimmer=audioCtx.createOscillator(),sg=audioCtx.createGain();
- osc.type='sine';osc.frequency.setValueAtTime(freq,when);shimmer.type='sine';shimmer.frequency.setValueAtTime(freq*2.006,when);
- sg.gain.setValueAtTime(.012,when);sg.gain.exponentialRampToValueAtTime(.001,when+duration);
- gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(.055,when+.08);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
- osc.connect(gain);gain.connect(audioCtx.destination);shimmer.connect(sg);sg.connect(audioCtx.destination);
- osc.start(when);shimmer.start(when);osc.stop(when+duration+.03);shimmer.stop(when+duration+.03);
-}
-function startMusic(){
- const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
- audioCtx=audioCtx||new Ctx();audioCtx.resume();musicOn=true;
- document.getElementById('musicToggle').setAttribute('aria-pressed','true');
- document.getElementById('musicLabel').textContent=currentLang==='uz'?'MUSIQANI O‘CHIRISH':currentLang==='en'?'TURN MUSIC OFF':'ВЫКЛЮЧИТЬ МУЗЫКУ';
- if(musicTimer)clearInterval(musicTimer);
- const play=()=>{const now=audioCtx.currentTime,f=melody[noteIndex%melody.length];playNote(f,now,.95);if(noteIndex%4===0)playNote(f/2,now,.95);noteIndex++};
- play();musicTimer=setInterval(play,720);
-}
-function stopMusic(){
- musicOn=false;if(musicTimer)clearInterval(musicTimer);musicTimer=null;if(audioCtx)audioCtx.suspend();
- document.getElementById('musicToggle').setAttribute('aria-pressed','false');
- document.getElementById('musicLabel').textContent=currentLang==='uz'?'MUSIQANI YOQISH':currentLang==='en'?'TURN MUSIC ON':'ВКЛЮЧИТЬ МУЗЫКУ';
-}
-document.getElementById('musicToggle').addEventListener('click',()=>musicOn?stopMusic():startMusic());
-</script>
-</body>
-</html>
+let currentLang='ru';const guestName=new URLSearchParams(location.search).get('name');
+function setLang(lang){currentLang=lang;document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(translations[lang][k])el.innerHTML=translations[lang][k]});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));document.getElementById('guest').textContent=guestName?translations[lang].guest+guestName.trim():'';updateMusicLabel()}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));setLang('ru');
+const cover=document.getElementById('cover');document.getElementById('open').addEventListener('click',openInvite);function openInvite(){if(cover.classList.contains('opening'))return;cover.classList.add('opening');startMusic();setTimeout(()=>cover.classList.add('closed'),750)}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const calendar=document.getElementById('calendar');['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(d=>{const s=document.createElement('span');s.className='day';s.textContent=currentLang==='en'?['Mo','Tu','We','Th','Fr','Sa','Su'][['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].indexOf(d)]:currentLang==='uz'?['Du','Se','Ch','Pa','Ju','Sh','Ya'][['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].indexOf(d)]:d;calendar.appendChild(s)});for(let blank=0;blank<4;blank++){const s=document.createElement('span');s.textContent='';calendar.appendChild(s)}for(let i=1;i<=31;i++){const s=document.createElement('span');s.textContent=i;if(i===20)s.className='chosen';calendar.appendChild(s)}
+function tick(){const diff=new Date('2027-01-20T18:00:00+05:00').getTime()-Date.now();const v=diff<=0?[0,0,0,0]:[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(v[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
+const audio=document.getElementById('weddingMusic');let musicOn=false;function updateMusicLabel(){document.getElementById('musicLabel').textContent=musicOn?translations[currentLang].musicOn:translations[currentLang].musicOff;document.getElementById('musicToggle').classList.toggle('playing',musicOn)}async function startMusic(){try{await audio.play();musicOn=true}catch(e){musicOn=false}updateMusicLabel()}function stopMusic(){audio.pause();musicOn=false;updateMusicLabel()}audio.addEventListener('play',()=>{musicOn=true;updateMusicLabel()});audio.addEventListener('pause',()=>{musicOn=false;updateMusicLabel()});document.getElementById('musicToggle').addEventListener('click',()=>musicOn?stopMusic():startMusic());
+</script></body></html>
